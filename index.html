@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5 простых правил про деньги</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#06060b;--bg2:#0b0c15;--card:#11121d;--line:rgba(255,255,255,.09);--txt:#f3f1ea;--mut:#9799ad;--gold:#e8b54d;--gold2:#f3cf86;--red:#e0563f;--emer:#22c98a;--emer2:#5fe6b0;--blue:#5b8def}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+p,.sx-p,.takeaway,.testi .q,.cta p,.sub,.biglab{text-wrap:pretty;hyphens:none;overflow-wrap:normal}
+::selection{background:var(--gold);color:#000}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--red));z-index:100;box-shadow:0 0 12px var(--gold)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.2;z-index:0;pointer-events:none}
+.floaty{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.floaty span{position:absolute;opacity:.1;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(20px) rotate(0)}100%{transform:translateY(-120vh) rotate(40deg)}}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:92px 0 60px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(6,6,11,.74),rgba(6,6,11,.93) 60%,var(--bg)),url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1100&q=70") center/cover}
+.hero .orb1{width:340px;height:340px;background:var(--gold);top:-80px;right:-100px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.04);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2);font-weight:700;backdrop-filter:blur(8px)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(30px,8.4vw,72px);margin:22px 0 0;position:relative;z-index:2;font-weight:800}
+.hero h1 .em{font-style:italic;background:linear-gradient(120deg,var(--gold),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(15px,4.3vw,18px);color:#c4c6d4;max-width:520px;margin-top:20px;position:relative;z-index:2}
+.proof{display:flex;align-items:center;gap:12px;margin-top:26px;position:relative;z-index:2;flex-wrap:wrap}
+.avs{display:flex}
+.avs img{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;object-fit:cover}
+.avs img:first-child{margin-left:0}
+.proof .txt{font-size:13px;color:#c4c6d4}
+.proof .txt b{color:var(--txt)}
+.stars{color:var(--gold);letter-spacing:1px;font-size:13px}
+.scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mut);font-size:11px;letter-spacing:2px;text-transform:uppercase;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint span{width:1px;height:30px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section{position:relative;z-index:2;padding:54px 0}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.kicker .num{font-family:'Bricolage Grotesque';font-size:18px;font-weight:800;color:#06060b;background:linear-gradient(135deg,var(--gold2),var(--gold));width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(232,181,77,.3);flex-shrink:0}
+.kicker .lab{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+h2.sx{font-size:clamp(25px,6.6vw,38px);font-weight:800;margin-bottom:12px}
+.sx-p{color:var(--mut);font-size:clamp(15px,4.2vw,17.5px);max-width:560px}
+.hl{color:var(--gold2);font-weight:700}.hl-r{color:var(--red);font-weight:700}.hl-e{color:var(--emer2);font-weight:700}
+
+.panel{background:linear-gradient(160deg,#10111c,#0a0b12);border:1px solid var(--line);border-radius:22px;padding:24px 20px;margin-top:22px;position:relative;overflow:hidden}
+.panel::before{content:'';position:absolute;inset:0;border-radius:22px;background:radial-gradient(220px circle at var(--mx,50%) var(--my,-30%),rgba(232,181,77,.13),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.panel.lit::before{opacity:1}
+.panel>*{position:relative}
+.takeaway{margin-top:18px;padding:13px 16px;background:rgba(232,181,77,.09);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;font-size:14.5px;color:#ecdcba}
+.takeaway b{color:var(--gold2)}
+
+.secretprog{position:fixed;top:12px;left:50%;z-index:60;background:rgba(11,12,21,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:100px;padding:7px 16px;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--gold2);transform:translate(-50%,-130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.secretprog.show{transform:translate(-50%,0)}
+.secretprog b{font-family:'Bricolage Grotesque';font-size:14px}
+
+.big{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(54px,17vw,88px);line-height:1;background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.biglab{text-align:center;color:var(--mut);font-size:13px;letter-spacing:1px;margin-top:4px;text-transform:uppercase}
+.rangewrap{margin-top:24px}
+.rangewrap .rv{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:10px}
+.rangewrap .rv b{color:var(--gold2);font-family:'Bricolage Grotesque';font-size:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:100px;background:linear-gradient(90deg,var(--gold) var(--p,40%),rgba(255,255,255,.08) var(--p,40%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--gold);border:4px solid #1a1407;box-shadow:0 4px 14px rgba(232,181,77,.5);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #1a1407;cursor:pointer}
+
+.stack{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:170px;margin-top:8px}
+.stack .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.stack .bar{width:100%;border-radius:8px 8px 0 0;height:0;background:linear-gradient(var(--gold2),var(--gold))}
+.stack .bl{margin-top:8px;font-size:11.5px;color:var(--mut);font-weight:700}
+.stack .bv{font-family:'Bricolage Grotesque';font-weight:800;font-size:13px;color:var(--gold2);margin-bottom:5px;opacity:0}
+
+.chartbox{position:relative;width:100%;height:210px;margin-top:8px}
+.chartbox svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.chartbox svg path,.chartbox svg line{vector-effect:non-scaling-stroke}
+.axisx{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--mut);font-weight:600}
+.axisy{font-size:11px;color:var(--mut);margin-bottom:6px;font-weight:600}
+@media(min-width:760px){.chartbox{height:280px}}
+.legendrow{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.lgi{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd1de}
+.lgi .av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.endlabels{display:flex;justify-content:space-between;margin-top:18px;gap:12px}
+.endcard{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.endcard .who{font-size:12px;color:var(--mut)}
+.endcard .amt{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(20px,6vw,30px);margin-top:4px}
+.endcard .inv{font-size:11.5px;color:var(--mut);margin-top:4px}
+
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center}
+.stat .v{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(28px,8.5vw,44px);line-height:1}
+.stat .k{font-size:12px;color:var(--mut);margin-top:8px}
+
+.melt .track{height:46px;border-radius:13px;background:rgba(224,86,63,.14);position:relative;overflow:hidden}
+.melt .fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:13px;background:linear-gradient(90deg,var(--emer),var(--gold))}
+.melt .cap{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mut);margin-bottom:10px}
+.melt .cap b{color:var(--txt);font-family:'Bricolage Grotesque';font-size:17px}
+.melt .cap b.r{color:var(--red)}
+.melt .meltnote{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;line-height:1.4}
+
+.dual{display:flex;gap:24px;justify-content:center;align-items:flex-end;height:210px;margin-top:8px}
+.dbar{width:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.dbar .col{width:100%;border-radius:12px 12px 0 0;height:0}
+.dbar .val{font-family:'Bricolage Grotesque';font-weight:800;font-size:14px;margin-bottom:8px}
+.dbar .cap{margin-top:10px;font-size:12px;color:var(--mut);text-align:center;line-height:1.3}
+
+.testi{background:linear-gradient(160deg,#11121d,#0a0b12);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.testi .q{font-size:15.5px;color:#e9e6dc;line-height:1.6}
+.testi .who{display:flex;align-items:center;gap:10px;margin-top:14px}
+.testi .who .a{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.testi .who .n{font-size:13px}.testi .who .n b{display:block}.testi .who .n span{color:var(--mut);font-size:12px}
+.testi .st{color:var(--gold);font-size:13px;margin-bottom:10px;letter-spacing:1px}
+
+.cta{text-align:center;background:radial-gradient(circle at 50% 0%,rgba(232,181,77,.18),transparent 62%),var(--bg2);border:1px solid var(--line);border-radius:26px;padding:44px 22px;overflow:hidden;position:relative}
+.cta h2{font-size:clamp(25px,6.6vw,40px);max-width:540px;margin:0 auto 14px}
+.cta h2 .g{background:linear-gradient(120deg,var(--gold),var(--emer));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta p{color:var(--mut);max-width:440px;margin:0 auto 26px;font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1407;font-weight:800;font-size:16px;padding:16px 30px;border-radius:100px;text-decoration:none;transition:.3s;box-shadow:0 10px 34px rgba(232,181,77,.3)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(232,181,77,.42)}}
+footer{padding:44px 0 56px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:1px;border-top:1px solid var(--line);position:relative;z-index:2}
+.reveal{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{animation:none!important}}
+@media(min-width:760px){.hero h1{font-size:72px}section{padding:78px 0}.panel{padding:34px 30px}}
+</style></head>
+<body>
+<div id="prog"></div><div class="grain"></div>
+<div class="floaty" id="floaty"></div>
+<div class="secretprog" id="sprog">✅ <b id="sprogn">0</b> / 5 правил</div>
+
+<header class="hero">
+  <div class="orb orb1"></div>
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span>Бесплатно · для новых подписчиков</span>
+    <h1>5 правил про деньги,<br><span class="em">которые меняют<br>всё</span></h1>
+    <p class="sub">Без сложных слов. На пальцах, с картинками. 3 минуты — и ты смотришь на деньги по-другому.</p>
+    <div class="proof">
+      <div class="avs"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=faces&q=72" alt=""><img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=64&h=64&fit=crop&crop=faces&q=72" alt=""><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=64&h=64&fit=crop&crop=faces&q=72" alt=""><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=64&h=64&fit=crop&crop=faces&q=72" alt=""></div>
+      <div class="txt"><span class="stars">★★★★★</span> <b>4.9</b> · <b>7 946</b> человек уже прочитали</div>
+    </div>
+  </div>
+  <div class="scrollhint"><span></span>листай</div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><div class="num">1</div><div class="lab">Деньги растут сами</div></div>
+    <h2 class="sx">Деньги умеют <span class="hl">удваиваться</span> сами</h2>
+    <p class="sx-p">Положил деньги под процент — они растут, пока ты спишь. Когда их станет вдвое больше? Раздели 72 на процент.</p>
+    <div class="panel reveal">
+      <div class="big"><span id="r72-years">9</span></div>
+      <div class="biglab">лет — и денег в 2 раза больше</div>
+      <div class="rangewrap">
+        <div class="rv"><span>Процент в год</span><b id="r72-rate">8%</b></div>
+        <input type="range" min="2" max="20" step="1" value="8" id="r72">
+      </div>
+      <div class="stack" id="stack">
+        <div class="col"><div class="bv">$1K</div><div class="bar" data-h="9"></div><div class="bl">старт</div></div>
+        <div class="col"><div class="bv">$2K</div><div class="bar" data-h="18"></div><div class="bl">×2</div></div>
+        <div class="col"><div class="bv">$4K</div><div class="bar" data-h="33"></div><div class="bl">×4</div></div>
+        <div class="col"><div class="bv">$8K</div><div class="bar" data-h="58"></div><div class="bl">×8</div></div>
+        <div class="col"><div class="bv">$16K</div><div class="bar" data-h="100"></div><div class="bl">×16</div></div>
+      </div>
+      <div class="takeaway"><b>👉 Вывод:</b> чем раньше положишь деньги под процент, тем больше раз они успеют удвоиться.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><div class="num">2</div><div class="lab">Кто начал раньше — выигрывает</div></div>
+    <h2 class="sx">Аня вложила <span class="hl-e">в 3 раза меньше</span> — а денег больше</h2>
+    <p class="sx-p">Аня копила по чуть-чуть 10 лет и бросила. Дима начал позже и копил 30 лет. А денег больше у Ани — её деньги росли дольше.</p>
+    <div class="panel reveal">
+      <div class="legendrow">
+        <div class="lgi"><span class="av" style="background:rgba(34,201,138,.18)">🟢</span>Аня копит с 25 до 35</div>
+        <div class="lgi"><span class="av" style="background:rgba(232,181,77,.18)">🟡</span>Дима копит с 35 до 65</div>
+      </div>
+      <div class="axisy">↑ сколько накопилось денег</div>
+      <div class="chartbox" id="raceBox"><svg id="raceChart" viewBox="0 0 720 320" preserveAspectRatio="none"></svg></div>
+      <div class="axisx"><span>25 лет</span><span>35</span><span>45</span><span>55</span><span>65 лет</span></div>
+      <div class="endlabels">
+        <div class="endcard"><div class="who">🟢 У Ани</div><div class="amt" style="color:var(--emer2)"><span id="anna">0</span></div><div class="inv">вложила <b>$24 000</b></div></div>
+        <div class="endcard"><div class="who">🟡 У Димы</div><div class="amt" style="color:var(--gold2)"><span id="boris">0</span></div><div class="inv">вложил <b>$72 000</b></div></div>
+      </div>
+      <div class="takeaway"><b>👉 Вывод:</b> начать сегодня важнее, чем вложить много потом. Время решает больше суммы.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><div class="num">3</div><div class="lab">Почему долг не кончается</div></div>
+    <h2 class="sx">Платишь по карте — а долг <span class="hl-r">стоит на месте</span></h2>
+    <p class="sx-p">Платишь только маленький «минимум» — почти всё съедают проценты. Долг тянется годами. Подвигай и посмотри:</p>
+    <div class="panel reveal">
+      <div class="statgrid">
+        <div class="stat"><div class="v" style="color:var(--red)"><span id="mp-years">0</span></div><div class="k">лет будешь платить</div></div>
+        <div class="stat"><div class="v" style="color:var(--red)">$<span id="mp-int">0</span></div><div class="k">отдашь сверху долга</div></div>
+      </div>
+      <div class="rangewrap">
+        <div class="rv"><span>Долг на карте</span><b>$<span id="mp-debt">5,000</span></b></div>
+        <input type="range" min="1000" max="20000" step="500" value="5000" id="mpSlider">
+      </div>
+      <div class="takeaway"><b>👉 Вывод:</b> плати чуть больше минимума — и срок с переплатой упадут в разы.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><div class="num">4</div><div class="lab">Деньги дома тихо дешевеют</div></div>
+    <h2 class="sx">Деньги «в тумбочке» <span class="hl-r">тают</span> сами</h2>
+    <p class="sx-p">Деньги дома каждый год покупают всё меньше. Через 20 лет на них купишь почти в 7 раз меньше. Поставь свою сумму:</p>
+    <div class="panel reveal">
+      <div class="rangewrap" style="margin-top:0;margin-bottom:22px">
+        <div class="rv"><span>Денег лежит дома</span><b>$<span id="inf-amt">10,000</span></b></div>
+        <input type="range" min="1000" max="50000" step="1000" value="10000" id="infSlider">
+      </div>
+      <div class="melt">
+        <div class="cap"><span>Было: <b>$<span id="inf-now">10,000</span></b></span><span>Осталось: <b class="r"><span id="inf-real">$1,486</span></b></span></div>
+        <div class="track"><div class="fill" id="meltfill"></div></div>
+        <div class="meltnote">через 20 лет на эти деньги купишь столько же, сколько сегодня на остаток</div>
+      </div>
+      <div class="takeaway"><b>👉 Вывод:</b> деньги дома — не защита, а тихая утечка. Пусть лучше работают.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><div class="num">5</div><div class="lab">Больше получаешь — а денег нет</div></div>
+    <h2 class="sx">Зарплата <span class="hl">×2</span>, а денег столько же</h2>
+    <p class="sx-p">Стал получать вдвое больше — и тратить вдвое больше. Машина новее, аренда дороже. Отложил столько же: ноль.</p>
+    <div class="panel reveal">
+      <div class="dual" id="dual">
+        <div class="dbar"><div class="val" style="color:#9cc0ff">$3K</div><div class="col" data-h="75" style="background:linear-gradient(var(--blue),#3b6fd4)"></div><div class="cap">Получал<br>раньше</div></div>
+        <div class="dbar"><div class="val" style="color:#9cc0ff">$6K</div><div class="col" data-h="160" style="background:linear-gradient(var(--blue),#3b6fd4)"></div><div class="cap">Получает<br>сейчас</div></div>
+        <div class="dbar"><div class="val" style="color:var(--red)">$0</div><div class="col" data-h="12" style="background:linear-gradient(var(--red),#b23b2c)"></div><div class="cap">Отложил<br>как и был</div></div>
+      </div>
+      <div class="takeaway"><b>👉 Вывод:</b> богатый — не тот, кто много получает, а тот, кто <b>оставляет себе</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="testi reveal">
+      <div class="st">★★★★★</div>
+      <div class="q">«Никогда не понимал, что не так с моими деньгами. Прочитал за 3 минуты — и наконец дошло, почему я ничего не откладываю. Теперь делаю иначе.»</div>
+      <div class="who"><img class="a" src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=96&h=96&fit=crop&crop=faces&q=72" alt=""><div class="n"><b>Артём, 29</b><span>подписчик канала</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Ты понял <span class="g">как</span>.<br>Осталось — <span class="g">сколько</span>.</h2>
+      <p>Часть 2 — личный калькулятор «сколько нужно, чтобы не работать». Вернись в бота, поделись номером — и он сразу пришлёт её тебе.</p>
+      <a class="btn" href="https://t.me/Project_X_bot_bot" id="cta-btn">Вернуться в бота →</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ПРО ДЕНЬГИ ПРОСТО · ЧАСТЬ 1 ИЗ 2</div></footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+(function(){const f=document.getElementById('floaty');const ico=['💵','🪙','💰','💸'];for(let i=0;i<12;i++){const s=document.createElement('span');s.textContent=ico[i%4];s.style.left=(i*8+2)+'%';s.style.bottom='-40px';s.style.fontSize=(18+(i%4)*8)+'px';s.style.animationDuration=(16+(i%6)*4)+'s';s.style.animationDelay=(-i*1.9)+'s';f.appendChild(s);}})();
+gsap.from('.hero h1',{y:60,opacity:0,duration:1.05,ease:'power4.out',delay:.1});
+gsap.from('.hero .sub',{y:26,opacity:0,duration:.9,ease:'power3.out',delay:.4});
+gsap.from('.proof',{y:20,opacity:0,duration:.8,ease:'power3.out',delay:.6});
+gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{y:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+gsap.utils.toArray('section .kicker, section h2.sx, section .sx-p').forEach(el=>gsap.from(el,{y:24,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+(function(){const sprog=document.getElementById('sprog'),sn=document.getElementById('sprogn');let mx=0;
+  document.querySelectorAll('.kicker .num').forEach(n=>{const v=parseInt(n.textContent)||0;if(!v)return;ScrollTrigger.create({trigger:n,start:'top 72%',onEnter:()=>{if(v>mx){mx=v;sn.textContent=v;sprog.classList.add('show');gsap.fromTo(sn,{scale:1.6},{scale:1,duration:.4,ease:'back.out(3)'});}}});});
+  ScrollTrigger.create({trigger:'footer',start:'top 80%',onEnter:()=>sprog.classList.remove('show'),onLeaveBack:()=>{if(mx)sprog.classList.add('show');}});})();
+document.querySelectorAll('.panel').forEach(p=>{ScrollTrigger.create({trigger:p,start:'top 80%',end:'bottom 20%',onToggle:s=>p.classList.toggle('lit',s.isActive)});p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});});
+
+const r72=document.getElementById('r72');
+function paint72(){const rate=+r72.value;document.getElementById('r72-years').textContent=(72/rate).toFixed(0);document.getElementById('r72-rate').textContent=rate+'%';r72.style.setProperty('--p',((rate-2)/18*100)+'%');}
+r72.addEventListener('input',paint72);paint72();
+ScrollTrigger.create({trigger:'#stack',start:'top 85%',once:true,onEnter:()=>{gsap.utils.toArray('#stack .bar').forEach((b,i)=>gsap.to(b,{height:b.dataset.h+'%',duration:.7,delay:i*.13,ease:'power3.out'}));gsap.utils.toArray('#stack .bv').forEach((v,i)=>gsap.to(v,{opacity:1,duration:.4,delay:i*.13+.4}));}});
+
+(function(){const r=0.08,c=2400;let a=0,b=0;const anna=[],boris=[];for(let age=25;age<=65;age++){if(age<35)a+=c;if(age>=35&&age<65)b+=c;a*=(1+r);b*=(1+r);anna.push(a);boris.push(b);}
+  const fA=Math.round(anna[anna.length-1]),fB=Math.round(boris[boris.length-1]);const svg=document.getElementById('raceChart');const W=720,H=320,pb=20,pt=14;const max=Math.max(fA,fB)*1.05,n=anna.length;
+  const X=i=>(i/(n-1))*W,Y=v=>H-pb-(v/max)*(H-pb-pt);const path=arr=>{let dd='M'+X(0)+' '+Y(arr[0]);for(let i=1;i<n;i++)dd+=' L'+X(i)+' '+Y(arr[i]);return dd;};
+  svg.innerHTML='<line x1="0" y1="'+Y(max*.5)+'" x2="'+W+'" y2="'+Y(max*.5)+'" stroke="rgba(255,255,255,.05)"/><line x1="'+X(10)+'" y1="0" x2="'+X(10)+'" y2="'+H+'" stroke="rgba(95,230,176,.4)" stroke-width="1.2" stroke-dasharray="4 5"/><path id="pB" d="'+path(boris)+'" fill="none" stroke="#e8b54d" stroke-width="3.5" stroke-linecap="round"/><path id="pA" d="'+path(anna)+'" fill="none" stroke="#22c98a" stroke-width="3.5" stroke-linecap="round"/><circle cx="'+X(n-1)+'" cy="'+Y(fA)+'" r="6" fill="#5fe6b0" class="dotA" opacity="0"/><circle cx="'+X(n-1)+'" cy="'+Y(fB)+'" r="6" fill="#f3cf86" class="dotB" opacity="0"/>';
+  ScrollTrigger.create({trigger:'#raceBox',start:'top 78%',once:true,onEnter:()=>{['#pA','#pB'].forEach(id=>{const p=svg.querySelector(id);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;gsap.to(p,{strokeDashoffset:0,duration:2.1,ease:'power2.inOut'});});gsap.to('.dotA,.dotB',{opacity:1,duration:.4,delay:2});const eA=document.getElementById('anna'),eB=document.getElementById('boris');gsap.to(eA,{textContent:fA,duration:2.1,snap:{textContent:1},ease:'power1.inOut',onUpdate:function(){eA.textContent='$'+Math.round(+eA.textContent/1000)+'K'}});gsap.to(eB,{textContent:fB,duration:2.1,snap:{textContent:1},ease:'power1.inOut',onUpdate:function(){eB.textContent='$'+Math.round(+eB.textContent/1000)+'K'}});}});})();
+
+const mpSlider=document.getElementById('mpSlider');
+function minPay(B){const r=0.185/12;let bal=B,m=0,interest=0;while(bal>0.5&&m<1500){const i=bal*r;interest+=i;bal+=i;let pay=Math.max(bal*0.01+i,25);if(pay>=bal){bal=0;m++;break;}bal-=pay;m++;}return {years:Math.round(m/12),interest:Math.round(interest)};}
+function paintMP(animate){const B=+mpSlider.value;const o=minPay(B);document.getElementById('mp-debt').textContent=B.toLocaleString('en-US');mpSlider.style.setProperty('--p',((B-1000)/19000*100)+'%');const y=document.getElementById('mp-years'),ii=document.getElementById('mp-int');if(animate){gsap.to(y,{textContent:o.years,duration:1.2,snap:{textContent:1},ease:'power1.out'});gsap.to(ii,{textContent:o.interest,duration:1.2,snap:{textContent:1},ease:'power1.out',onUpdate:function(){ii.textContent=Math.round(+ii.textContent).toLocaleString('en-US')}});}else{y.textContent=o.years;ii.textContent=o.interest.toLocaleString('en-US');}}
+mpSlider.addEventListener('input',()=>paintMP(false));paintMP(false);
+ScrollTrigger.create({trigger:'#mpSlider',start:'top 88%',once:true,onEnter:()=>paintMP(true)});
+
+const infSlider=document.getElementById('infSlider');const INF=Math.pow(1.10,-20);
+function paintInf(animate){const A=+infSlider.value;const real=Math.round(A*INF);document.getElementById('inf-amt').textContent=A.toLocaleString('en-US');document.getElementById('inf-now').textContent=A.toLocaleString('en-US');infSlider.style.setProperty('--p',((A-1000)/49000*100)+'%');const rEl=document.getElementById('inf-real');if(animate){gsap.fromTo('#meltfill',{width:'100%'},{width:(INF*100).toFixed(1)+'%',duration:1.8,ease:'power2.inOut'});gsap.to(rEl,{textContent:real,duration:1.8,ease:'power2.inOut',snap:{textContent:1},onUpdate:function(){rEl.textContent='$'+Math.round(+rEl.textContent).toLocaleString('en-US')}});}else{document.getElementById('meltfill').style.width=(INF*100).toFixed(1)+'%';rEl.textContent='$'+real.toLocaleString('en-US');}}
+infSlider.addEventListener('input',()=>paintInf(false));paintInf(false);
+ScrollTrigger.create({trigger:'#infSlider',start:'top 84%',once:true,onEnter:()=>paintInf(true)});
+
+ScrollTrigger.create({trigger:'#dual',start:'top 82%',once:true,onEnter:()=>{gsap.utils.toArray('#dual .col').forEach((col,i)=>gsap.to(col,{height:col.dataset.h+'px',duration:1,delay:i*.15,ease:'power3.out'}));}});
+</script>
+</body></html>
